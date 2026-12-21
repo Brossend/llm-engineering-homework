@@ -1,11 +1,4 @@
 middleware,event,latency_ms,tool,messages,last_message_type
-logging,model_finished,0.0,,,
-normalization,args_cleaned,,get_weather,,
-budget,allowed,,get_weather,,
-budget,blocked,,get_weather,,
-cache,store,,get_weather,,
-cache,hit,,get_weather,,
-notification,agent_finished,,,1.0,AIMessage
 logging,model_finished,1060.2,,,
 notification,agent_finished,,,2.0,AIMessage
 notification,agent_finished,,,2.0,AIMessage

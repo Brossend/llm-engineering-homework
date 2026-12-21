@@ -1,6 +1,7 @@
 check,passed
 security_blocks_model,True
 security_allows_normal_request,True
+security_blocks_tool,True
 logging,True
 normalization,True
 tool_budget,True
