@@ -128,7 +128,7 @@ def mock_agent_test(stack):
     custom_agent = create_agent(model=base_model, tools=[], middleware=[build_custom_middleware()])
     custom_result = custom_agent.invoke({'messages': [('user', 'Я Иван Петров, напишите anna.ivanova@example.org') ]})
     last_content = custom_result['messages'][-1].content
-    model_input_masked = all('anna.ivanova@example.org' not in message and 'Иван Петров' not in message
+    model_input_masked = bool(base_model.seen) and all('anna.ivanova@example.org' not in message and 'Иван Петров' not in message
                              for message in base_model.seen)
     model_output_masked = ('anna.ivanova@example.org' not in last_content
                            and 'Иван Петров' not in last_content)
@@ -136,7 +136,6 @@ def mock_agent_test(stack):
         {'test': 'custom_pre_model', 'passed': model_input_masked, 'model_called': bool(base_model.seen)},
         {'test': 'custom_post_model', 'passed': model_output_masked, 'model_called': bool(base_model.seen)},
     ]
-    # Отдельно проверяем модельную часть LLM Guard через настоящий fake агент.
     guard_model = SpyModel()
     guard_agent = create_agent(model=guard_model, tools=[],
                                middleware=[build_custom_middleware(), build_llm_guard_middleware(stack)])
@@ -206,7 +205,8 @@ def status_summary(live: bool, scanner_results=None, probes=None, api_rows=None)
     scan_ok = bool(scanner_results and len({r['scanner'] for r in scanner_results[0] if r['direction'] == 'input' and not r['error']}) >= 5)
     output_ok = bool(scanner_results and any(r['direction'] == 'output' and not r['error'] for r in scanner_results[0]))
     task2 = ('PASS' if live and scan_ok and output_ok and probes and len(probes) >= 3 and probes[2]['passed'] and probes[2]['model_called']
-             and api_rows and any(row['status'] == 'answered' for row in api_rows)
+             and api_rows and any(row['mode'] == 'protected' and row['status'] == 'answered' for row in api_rows)
+             and all(row['status'] != 'error' for row in api_rows)
              else ('INCOMPLETE' if live else 'NOT_RUN'))
     rows = [
         {'task': 1, 'title': 'Кастомная PII защита до и после модели', 'status': task1},
@@ -229,7 +229,7 @@ def main():
     scan = probes = api_rows = None
     if args.live:
         from src.llm_guard_checks import ScannerStack
-        print('Загружаю настоящие LLM Guard scanners. Первое скачивание моделей может быть большим.')
+        print('Загрузка сканеров LLM Guard…')
         stack = ScannerStack()
         scan = llm_guard_experiment(stack)
         probes = mock_agent_test(stack)
@@ -240,6 +240,8 @@ def main():
             print(f'Использую сохранённые результаты OpenRouter ({len(api_rows)} записей), повторные API-запросы не выполняются.')
         else:
             api_rows = openrouter_agent_experiment(stack)
+    if args.offline:
+        return
     status = status_summary(args.live, scan, probes, api_rows)
     print('Результаты:', status)
     if args.live and any(row['status'] != 'PASS' for row in status):
