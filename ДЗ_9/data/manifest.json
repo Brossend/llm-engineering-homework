@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "train": 72,
+  "val": 18,
+  "test": 30,
+  "original_train_dataset_rows": 90,
+  "original_test_dataset_rows": 30,
+  "test_repeated": false,
+  "holdout_unseen_during_optimization": true,
+  "source_train": "AI-MO/aimo-validation-aime",
+  "source_test": "MathArena/aime_2025"
+}

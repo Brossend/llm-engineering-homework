@@ -1,0 +1,13 @@
+model,query_id,answer,generation_s,error,expected_fact
+cross-encoder/mmarco-mMiniLMv2-L12-H384-v1,q1,"HTTP 429 means ""Too Many Requests,"" indicating that rate limiting has been applied. [Source: http_status]",1.9079213330405764,,rate limiting
+cross-encoder/mmarco-mMiniLMv2-L12-H384-v1,q2,A B-tree index can slow down writes because indexes increase disk space and can slow down inserts and updates. [Source: db_index],1.292413041985128,,inserts
+cross-encoder/mmarco-mMiniLMv2-L12-H384-v1,q3,TTL is used to expire stale cached values in Redis. [Source: redis_cache],0.8109298750059679,,expire
+cross-encoder/mmarco-mMiniLMv2-L12-H384-v1,q4,"No, the payload of a JWT is not encrypted by default. [Source: auth_security]",1.3490862090256996,,not automatically encrypted
+cross-encoder/mmarco-mMiniLMv2-L12-H384-v1,q5,"To fix N+1 queries in an ORM, you can use eager loading, join queries, or batched fetching to reduce round trips. [Source: orm_nplus1]",1.2575399999623187,,eager loading
+cross-encoder/mmarco-mMiniLMv2-L12-H384-v1,q6,Failed background jobs should be retried using retries with backoff and dead-letter queues for repeated failures. [Source: async_queue],1.0065860419999808,,backoff
+cross-encoder/ms-marco-MiniLM-L6-v2,q1,"HTTP 429 means ""Too Many Requests,"" indicating that rate limiting has been applied. [Source: http_status]",0.8480642500217073,,rate limiting
+cross-encoder/ms-marco-MiniLM-L6-v2,q2,A B-tree index can slow down writes because indexes increase disk space and can slow down inserts and updates. [Source: db_index],1.011046500003431,,inserts
+cross-encoder/ms-marco-MiniLM-L6-v2,q3,TTL is used to expire stale cached values in Redis. [Source: redis_cache],0.9193624579929747,,expire
+cross-encoder/ms-marco-MiniLM-L6-v2,q4,"No, the payload of a JWT is not encrypted by default. [Source: auth_security]",0.8312800829880871,,not automatically encrypted
+cross-encoder/ms-marco-MiniLM-L6-v2,q5,"To fix N+1 queries in an ORM, you can use eager loading, join queries, or batched fetching to reduce round trips. [Source: orm_nplus1]",1.8730300840106793,,eager loading
+cross-encoder/ms-marco-MiniLM-L6-v2,q6,Failed background jobs should be retried using retries with backoff and dead-letter queues for repeated failures. [Source: async_queue],0.9889592090039514,,backoff

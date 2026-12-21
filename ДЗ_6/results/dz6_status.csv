@@ -1,0 +1,9 @@
+﻿task,name,status,evidence
+1,MCP Prompts,PASS,Разные версии prompt и ответы LLM
+2,MCP Resources,PASS,Базовые и изменённые ресурсы с ответами LLM
+3,MCP Tools,PASS,"Числа, строки, реальные погодные данные"
+4,Транспорты stdio / streamable-http,PASS,Оба транспорта и пять повторов
+5,Сравнительная таблица транспортов,PASS,Экспериментальные измерения задержки
+6,Модификация сервера,PASS,"Новый tool, resource, обработка ошибок"
+7,Теоретический анализ,PASS,Ответы в report.md
+8,MCP агент и middleware,PASS,"MCP prompt, ресурсы, math/weather, pre/post"

@@ -1,0 +1,44 @@
+[
+  {
+    "predict": "Solve the AIME math problem accurately. End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve the AIME math problem accurately. End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve the AIME math problem accurately by carefully setting up equations, counting combinations, or analyzing game states. End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve the AIME math problem accurately. Rely on rigorous mathematical reasoning, including properties of ellipses and coordinate geometry for conic sections, modular arithmetic for fraction-of-crowd word problems, and combinatorial casework for counting configurations on regular polygons. End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve advanced math problems accurately with rigorous mathematical reasoning. Specifically, apply concepts such as combinatorial geometry (counting intersection points of lines using pairs and binomial coefficients), algebraic properties of polynomials (utilizing the sum or cancellation of leading terms for polynomials sharing points), and modular arithmetic / recurrence sequences (finding periodic patterns of remainders or binary digits for modular inverses and multiples). End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve advanced math problems accurately with rigorous mathematical reasoning, focusing particularly on geometry involving spheres, pyramids, and cyclic quadrilaterals (using circumradius formulas, coordinate geometry with the center of the base, Pythagorean theorem, and similar triangles), as well as rational number properties involving fractions in lowest terms and greatest common divisors. End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve advanced math problems accurately with rigorous mathematical reasoning. Pay close attention to number theory, algebra, and combinatorics constraints, using proper modular arithmetic, polynomial roots analysis, and stars and bars counting where applicable. End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve advanced math problems accurately with rigorous mathematical reasoning. The problems cover a range of mathematical domains including coordinate geometry and optimization (using geometric inequalities and limits), polynomial equations and algebraic conditions on roots/coefficients (analyzing discriminants, Vieta's formulas, and factoring roots), and combinatorial counting with binary expansions and powers of two. End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve the AIME math problem accurately. End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve advanced AIME math problems accurately using rigorous mathematical reasoning, including properties of complex numbers and roots of unity, coordinate geometry and inequalities for conic sections and envelopes, and geometric similarity for tangent circle configurations. End with a single integer from 0 to 999 (formatted as a 3-digit number if appropriate, or standard integer) without extra formatting."
+  },
+  {
+    "predict": "Solve the AIME math problem accurately. Rely on rigorous mathematical reasoning, including properties of ellipses and coordinate geometry for conic sections, modular arithmetic for fraction-of-crowd word problems, and combinatorial casework for counting configurations on regular polygons. End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve advanced math problems accurately with rigorous mathematical reasoning. Specifically, apply concepts such as stereometry (placing noncongruent parallelepipeds with rhombic faces in 3D coordinate space to determine edge vectors, heights, and volume ratios), logarithmic equations (using properties of logarithms and change-of-base rules to equate and solve for unknown expressions), and complex numbers (simplifying expressions with complex coefficients and a modulus constraint, and optimizing the real part using calculus, Cauchy-Schwarz, or tangent lines to circles). End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve advanced math problems accurately with rigorous mathematical reasoning. Specifically, apply concepts such as stereometry (placing noncongruent parallelepipeds with rhombic faces in 3D coordinate space to determine edge vectors, heights, and volume ratios), logarithmic equations (using properties of logarithms and change-of-base rules to equate and solve for unknown expressions), and complex numbers (simplifying expressions with complex coefficients and a modulus constraint, and optimizing the real part using calculus, Cauchy-Schwarz, or tangent lines to circles). End with ONE integer from 0 to 999, without extra formatting."
+  },
+  {
+    "predict": "Solve advanced math problems accurately with rigorous mathematical reasoning across various domains, including algebra (generating functions, binomial expansion, and coefficients of polynomials), complex numbers (roots of unity and products involving trigonometric terms), and geometry (properties of triangles, circumcircles, cevians, Stewart's theorem, and law of sines). End with ONE integer from 0 to 999, without extra formatting."
+  }
+]

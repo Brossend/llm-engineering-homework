@@ -1,0 +1,4 @@
+variant,latency_ms,requested_tools,executed_tools,response_chars,blocked
+baseline,1485.1,,,131,False
+with_middleware,1063.2,,,131,False
+security_block,,,,50,True

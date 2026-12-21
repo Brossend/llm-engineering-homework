@@ -1,0 +1,12 @@
+[project]
+name = "mcp-experiment-lab-dz6"
+version = "0.1.0"
+description = "Учебные эксперименты с FastMCP, клиентом и LangChain-агентом"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "fastmcp>=3.1,<4",
+  "langchain>=1.2,<2",
+  "langchain-openai>=1.1,<2",
+  "langchain-mcp-adapters>=0.2.1,<0.4",
+  "python-dotenv>=1.0", "requests>=2.32", "pandas>=2.0"
+]

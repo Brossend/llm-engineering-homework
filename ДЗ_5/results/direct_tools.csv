@@ -1,0 +1,5 @@
+tool,invoked,external_success,latency_ms,answer_excerpt
+get_weather,True,True,945.2,"Погода в Екатеринбург: -1.1 °C, ветер 9.9 км/ч. Источник: Open-Meteo."
+web_search,True,True,5903.6,"LangGraph overview - Docs by LangChain
+LangGraph is a low-level orchestration framework and runtime for long-running, stateful agents. You define workflows as graphs of shared state, nodes, and edges, and can mix deterministic steps with LLM-driven steps in the same graph.
+https://docs.langchain.com"

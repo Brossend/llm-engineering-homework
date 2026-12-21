@@ -1,0 +1,6 @@
+expected_tool,requested_by_model,executed_in_graph,external_success,requested_tools,answer_excerpt
+get_weather,True,True,True,get_weather,"В Екатеринбурге текущая температура -1.1 °C, ветер 9.9 км/ч."
+web_search,True,True,True,web_search,"Вот ссылки на официальный сайт документации LangGraph:
+
+1. [LangGraph Overview - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/overview)
+2. [LangGraph Framework Documentation | langchain-ai/docs](https://deepwiki.com/langchain-ai/docs/2.2-langgraph-framework-"

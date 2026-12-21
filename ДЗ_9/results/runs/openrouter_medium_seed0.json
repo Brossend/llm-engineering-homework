@@ -1,0 +1,20 @@
+{
+  "provider": "openrouter",
+  "student_model": "openai/openai/gpt-4o-mini",
+  "reflection_model": "openai/openai/gpt-4.1-mini",
+  "strategy": "medium",
+  "seed": 0,
+  "training_seconds": 1656.255,
+  "metric_calls": 524,
+  "optimized_prompt": "Solve the AIME math problem accurately. End with ONE integer from 0 to 999, without extra formatting.",
+  "complete": false,
+  "estimated_budget": {
+    "strategy": "medium",
+    "candidates": 12,
+    "approx_metric_calls": 780,
+    "note": "Приближение. Вызовы модели-рефлексии, ошибки, повторные попытки и тестирование сюда не включены."
+  },
+  "train_count": 72,
+  "val_count": 18,
+  "test_count": 30
+}

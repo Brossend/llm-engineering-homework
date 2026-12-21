@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv_gepa/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.log
+*.tmp
+.huggingface/
+.cache/

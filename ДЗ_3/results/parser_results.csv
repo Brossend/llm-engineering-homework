@@ -1,0 +1,7 @@
+file,format,parse_ms,characters,chunks,pages,tables,has_text,sample
+01_plain.pdf,.pdf,1.005,192,1,1.0,,True,"How to choose a notebook for school | For mathematics, squared paper makes it easier to align numbers. | For essay"
+02_table.pdf,.pdf,0.732,60,1,1.0,,True,Product | Price | Stock | Pen | 150 | 20 | Notebook | 220 | 15 | Folder | 100 | 45
+03_image_only.pdf,.pdf,0.387,0,0,1.0,,False,
+04_instructions.docx,.docx,3.566,169,1,,0.0,True,Инструкция для покупателя | Проверяю наличие товара перед оформлением заказа. | Для шариковой ручки подходят сменн
+05_catalog.docx,.docx,2.809,85,1,,1.0,True,Каталог магазина | Товар | Стоимость | Тетрадь | 220 | Ручка | 150 | Цены приведены в рублях.
+06_notes.txt,.txt,0.06,64,1,,,True,Клиент ищет тетрадь в клетку. |  | Нужно уточнить количество листов.

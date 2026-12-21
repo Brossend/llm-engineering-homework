@@ -1,0 +1,7 @@
+.venv_giskard/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.cache/
+.DS_Store
+*.log

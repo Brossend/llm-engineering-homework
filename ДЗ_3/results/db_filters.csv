@@ -1,0 +1,5 @@
+engine,collection,filter_category,time_ms,count,correct_filter
+qdrant,collection_small,тетрадь,2.593749959487468,5,True
+chroma,collection_small,тетрадь,0.9691250161267817,5,True
+qdrant,collection_large,тетрадь,21.580166998319328,5,True
+chroma,collection_large,тетрадь,1.5454170061275363,5,True

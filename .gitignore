@@ -1,0 +1,71 @@
+# Python
+.venv/
+.venv_giskard/
+.venv_gepa/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.jupyter/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local models and caches
+models/
+*.gguf
+*.bin
+*.safetensors
+*.pth
+*.pt
+*.onnx
+.cache/
+huggingface/
+
+# Vector databases
+**/chroma_storage*/
+**/qdrant_storage*/
+
+# Archives
+archives/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# IDE and OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Temporary validation folders
+homework_validation_final/

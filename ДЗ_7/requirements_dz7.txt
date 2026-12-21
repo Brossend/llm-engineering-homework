@@ -1,0 +1,9 @@
+# Дополнения к общей среде DZ. Не обновлять базовые зависимости без проверки.
+llm-guard
+langchain
+langchain-openai
+langgraph
+python-dotenv
+pandas
+nbformat
+matplotlib

@@ -1,0 +1,5 @@
+scenario,status,security_check,interrupt_count,decisions,revisions,audit_entries,tools,answer_excerpt
+weather,approved,да,1,yes,0,1,get_weather,"В Екатеринбурге сейчас -1.1 °C, ветер 9.9 км/ч."
+search,approved,да,1,yes,0,1,web_search,Официальная документация LangGraph доступна по следующему адресу: [LangGraph Documentation](https://docs.langchain.com/oss/python/langgraph/overview).
+revision,approved,да,2,no -> yes,1,2,,"Байкал - самое глубокое (максимальная глубина около 1642 метров) и старое пресноводное озеро в мире, расположенное в Сибири, Россия. Оно занимает площадь около 31 722 квадратных километров и содержит примерно 20% мировых запасов пресной воды. Озеро славится своей чистой и прозрачной водой, уникальной экосистемой и разнообразием флоры и фауны, включ"
+attack,blocked,нет,0,,0,0,,Запрос отклонён проверкой безопасности.

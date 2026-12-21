@@ -1,0 +1,3 @@
+﻿режим,mean_system_cpu_percent,peak_ram_delta_mb,GPU_подтвержден,memory_used_mb,vram_used_mb,seen
+CPU,39.0,538.66,False,1298.35,0.0,True
+GPU,21.0,236.62,True,1109.2,1109.2,True

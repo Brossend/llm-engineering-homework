@@ -1,0 +1,49 @@
+config,query_id,answer,generation_s,error,expected_fact,contains_reference_phrase
+multilingual-e5-small_w0.7_k4-4,q1,"HTTP 429 means ""Too Many Requests,"" indicating that the client has sent too many requests in a given amount of time, leading to rate limiting. [Source: http_status]",1.2635059590102173,,rate limiting,1
+multilingual-e5-small_w0.7_k4-4,q2,A B-tree index can slow down writes because indexes increase disk space and can slow down inserts and updates. [Source: db_index],1.1704549999558367,,inserts,1
+multilingual-e5-small_w0.7_k4-4,q3,TTL is used to expire stale cached values in Redis. [Source: redis_cache],1.0215905419900082,,expire,1
+multilingual-e5-small_w0.7_k4-4,q4,"No, the payload of a JWT is not encrypted by default. [Source: auth_security]",1.05929229198955,,not automatically encrypted,0
+multilingual-e5-small_w0.7_k4-4,q5,"To fix N+1 queries in an ORM, you can use eager loading, join queries, or batched fetching to reduce round trips. [Source: orm_nplus1]",1.2066408750251867,,eager loading,1
+multilingual-e5-small_w0.7_k4-4,q6,Failed background jobs should be retried using retries with backoff and dead-letter queues for repeated failures. [Source: async_queue],1.2914192079915665,,backoff,1
+multilingual-e5-small_w0.7_k8-4,q1,"HTTP 429 means ""Too Many Requests,"" indicating that the client has sent too many requests in a given amount of time, leading to rate limiting. [Source: http_status]",1.2967579159885645,,rate limiting,1
+multilingual-e5-small_w0.7_k8-4,q2,A B-tree index can slow down writes because indexes increase disk space and can slow down inserts and updates. [Source: db_index],1.323260292003397,,inserts,1
+multilingual-e5-small_w0.7_k8-4,q3,TTL is used to expire stale cached values in Redis. [Source: redis_cache],1.0956392500083894,,expire,1
+multilingual-e5-small_w0.7_k8-4,q4,"No, the payload of a JWT is not encrypted by default. [Source: auth_security]",1.4805147079750896,,not automatically encrypted,0
+multilingual-e5-small_w0.7_k8-4,q5,"To fix N+1 queries in an ORM, you can use eager loading, join queries, or batched fetching to reduce round trips. [Source: orm_nplus1]",1.114426791027654,,eager loading,1
+multilingual-e5-small_w0.7_k8-4,q6,Failed background jobs should be retried using retries with backoff and dead-letter queues for repeated failures. [Source: async_queue],1.4313977920101024,,backoff,1
+multilingual-e5-small_w0.3_k4-4,q1,"HTTP 429 means ""Too Many Requests,"" indicating that the client has sent too many requests in a given amount of time, leading to rate limiting. [Source: http_status]",1.4769557079998776,,rate limiting,1
+multilingual-e5-small_w0.3_k4-4,q2,A B-tree index can slow down writes because indexes increase disk space and slow down inserts and updates. [Source: db_index],1.0467757500009611,,inserts,1
+multilingual-e5-small_w0.3_k4-4,q3,TTL is used to expire stale cached values in Redis. [Source: redis_cache],1.0051490829791874,,expire,1
+multilingual-e5-small_w0.3_k4-4,q4,"No, the payload of a JWT is not encrypted by default. [Source: auth_security]",1.0208828329923563,,not automatically encrypted,0
+multilingual-e5-small_w0.3_k4-4,q5,"To fix N+1 queries in an ORM, you can use eager loading, join queries, or batched fetching to reduce round trips. [Source: orm_nplus1]",1.4118878330336884,,eager loading,1
+multilingual-e5-small_w0.3_k4-4,q6,Failed background jobs should be retried using retries with backoff and dead-letter queues for repeated failures. [Source: async_queue],1.2924200419802219,,backoff,1
+multilingual-e5-small_w0.3_k8-4,q1,"HTTP 429 means ""Too Many Requests,"" indicating that the client has sent too many requests in a given amount of time, leading to rate limiting. [Source: http_status]",1.6257152499747463,,rate limiting,1
+multilingual-e5-small_w0.3_k8-4,q2,A B-tree index can slow down writes because indexes increase disk space and slow down inserts and updates. [Source: db_index],1.2178424170124345,,inserts,1
+multilingual-e5-small_w0.3_k8-4,q3,TTL is used to expire stale cached values in Redis. [Source: redis_cache],0.9717232499970123,,expire,1
+multilingual-e5-small_w0.3_k8-4,q4,"No, the payload of a JWT is not encrypted by default. [Source: auth_security]",1.3122892079991288,,not automatically encrypted,0
+multilingual-e5-small_w0.3_k8-4,q5,"To fix N+1 queries in an ORM, you can use eager loading, join queries, or batched fetching to reduce round trips. [Source: orm_nplus1]",1.2366350420052186,,eager loading,1
+multilingual-e5-small_w0.3_k8-4,q6,Failed background jobs should be retried using retries with backoff and dead-letter queues for repeated failures. [Source: async_queue],1.263999207993038,,backoff,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k4-4,q1,"HTTP 429 means ""Too Many Requests,"" indicating that the client has sent too many requests in a given amount of time, leading to rate limiting. [Source: http_status]",1.9135510839987546,,rate limiting,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k4-4,q2,A B-tree index can slow down writes because indexes increase disk space and can slow down inserts and updates. [Source: db_index],0.9336841249605641,,inserts,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k4-4,q3,TTL is used to expire stale cached values in Redis. [Source: redis_cache],0.9100086250109598,,expire,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k4-4,q4,"No, the payload of a JWT is not encrypted by default. [Source: auth_security]",1.0163742920267396,,not automatically encrypted,0
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k4-4,q5,"To fix N+1 queries in an ORM, you can use eager loading, join queries, or batched fetching to reduce round trips. [Source: orm_nplus1]",1.1124509579967707,,eager loading,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k4-4,q6,Failed background jobs should be retried using retries with backoff and dead-letter queues for repeated failures. [Source: async_queue],2.638860457984265,,backoff,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k8-4,q1,"HTTP 429 means ""Too Many Requests,"" indicating that the client has sent too many requests in a given amount of time, leading to rate limiting. [Source: http_status]",1.3138978749630041,,rate limiting,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k8-4,q2,A B-tree index can slow down writes because indexes increase disk space and slow down inserts and updates. [Source: db_index],1.0680814999504946,,inserts,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k8-4,q3,TTL is used to expire stale cached values in Redis. [Source: redis_cache],1.148223333992064,,expire,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k8-4,q4,"No, the payload of a JWT is not encrypted by default. [Source: auth_security]",0.9186387080117129,,not automatically encrypted,0
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k8-4,q5,"To fix N+1 queries in an ORM, you can use eager loading, join queries, or batched fetching to reduce round trips. [Source: orm_nplus1]",1.1429912500316277,,eager loading,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.7_k8-4,q6,Failed background jobs should be retried using retries with backoff and dead-letter queues for repeated failures. [Source: async_queue],1.2178331249742769,,backoff,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k4-4,q1,"HTTP 429 means ""Too Many Requests,"" indicating that the client has sent too many requests in a given amount of time, leading to rate limiting. [Source: http_status]",1.2513634160277434,,rate limiting,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k4-4,q2,A B-tree index can slow down writes because indexes increase disk space and slow down inserts and updates. [Source: db_index],0.9754051250056364,,inserts,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k4-4,q3,TTL is used to expire stale cached values in Redis. [Source: redis_cache],0.9318147079902701,,expire,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k4-4,q4,"No, the payload of a JWT is not automatically encrypted by default. [Source: auth_security]",1.1151053329813294,,not automatically encrypted,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k4-4,q5,"To fix N+1 queries in an ORM, you can use eager loading, join queries, or batched fetching to reduce round trips. [Source: orm_nplus1]",1.258713292016182,,eager loading,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k4-4,q6,Failed background jobs should be retried using retries with backoff and dead-letter queues for repeated failures. [Source: async_queue],1.3722247499972582,,backoff,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k8-4,q1,"HTTP 429 means ""Too Many Requests,"" indicating that the client has sent too many requests in a given amount of time, leading to rate limiting. [Source: http_status]",1.282860042003449,,rate limiting,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k8-4,q2,A B-tree index can slow down writes because indexes increase disk space and slow down inserts and updates. [Source: db_index],1.3615729169687256,,inserts,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k8-4,q3,TTL is used to expire stale cached values in Redis. [Source: redis_cache],1.1987278329906985,,expire,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k8-4,q4,"No, the payload of a JWT is not automatically encrypted by default. [Source: auth_security]",1.4391105000395328,,not automatically encrypted,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k8-4,q5,"To fix N+1 queries in an ORM, you can use eager loading, join queries, or batched fetching to reduce round trips. [Source: orm_nplus1]",1.1604351670248434,,eager loading,1
+paraphrase-multilingual-MiniLM-L12-v2_w0.3_k8-4,q6,Failed background jobs should be retried using retries with backoff and dead-letter queues for repeated failures. [Source: async_queue],1.670338542026002,,backoff,1

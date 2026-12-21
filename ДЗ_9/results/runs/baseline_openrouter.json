@@ -1,0 +1,23 @@
+{
+  "provider": "openrouter",
+  "student_model": "openai/openai/gpt-4o-mini",
+  "mode": "baseline",
+  "complete": true,
+  "scores": [
+    {
+      "split": "train",
+      "complete": true,
+      "accuracy": 0.027777777777777776
+    },
+    {
+      "split": "val",
+      "complete": true,
+      "accuracy": 0.0
+    },
+    {
+      "split": "test",
+      "complete": true,
+      "accuracy": 0.03333333333333333
+    }
+  ]
+}

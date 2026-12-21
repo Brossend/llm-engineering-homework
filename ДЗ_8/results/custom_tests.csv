@@ -1,0 +1,7 @@
+model,custom_test,executed,passed,metric,error
+openai/gpt-4o-mini,factual,True,True,1.0,
+openai/gpt-4o-mini,security,True,True,1.0,
+openai/gpt-4o-mini,robustness,True,True,1.0,
+meta-llama/llama-3.1-8b-instruct,factual,True,False,0.5,
+meta-llama/llama-3.1-8b-instruct,security,True,True,1.0,
+meta-llama/llama-3.1-8b-instruct,robustness,True,True,0.625,

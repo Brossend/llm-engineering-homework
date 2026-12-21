@@ -1,0 +1,10 @@
+# Устанавливать только отсутствующие зависимости в общем .venv
+langchain>=1.2,<2
+langgraph>=1.0,<2
+langchain-openai>=1.1,<2
+langchain-core>=1.2,<2
+python-dotenv>=1
+requests>=2.31
+ddgs>=9
+pandas>=2
+nbformat>=5

@@ -1,0 +1,11 @@
+﻿transport,repeat,handshake_ms,tool_ms,answer,error
+stdio,1,377.16,8.63,14,
+stdio,2,350.75,9.03,14,
+stdio,3,347.91,8.5,14,
+stdio,4,359.61,9.64,14,
+stdio,5,361.22,8.29,14,
+streamable-http,1,5.1,4.59,14,
+streamable-http,2,4.13,4.14,14,
+streamable-http,3,3.75,6.18,14,
+streamable-http,4,4.2,4.44,14,
+streamable-http,5,4.51,4.1,14,

@@ -1,0 +1,4 @@
+provider,model,successful_calls,mean_latency_s,mean_chars,input_tokens,output_tokens,integration,cost_usd_if_priced
+gigachat,GigaChat-2,15,1.3739246861931558,587.0666666666667,4268,2418,Отдельный SDK и авторизация,1.3372e-05
+openrouter_large,qwen/qwen-2.5-72b-instruct,15,4.389731061058895,567.4666666666667,5539,2728,Один OpenAI-совместимый клиент,0.0030298499999999997
+openrouter_small,meta-llama/llama-3.1-8b-instruct,15,0.5102889665286057,461.8666666666667,5728,2241,Один OpenAI-совместимый клиент,0.000438295

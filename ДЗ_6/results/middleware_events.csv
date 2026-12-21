@@ -1,0 +1,20 @@
+﻿experiment,hook,blocked,detail
+math,pre_ainvoke,False,passed
+math,post_ainvoke,False,"{""tools"": [""add""], ""latency_ms"": 3270.34, ""error"": """"}"
+weather,pre_ainvoke,False,passed
+weather,post_ainvoke,False,"{""tools"": [""get_weather""], ""latency_ms"": 4088.45, ""error"": """"}"
+city_with_resource,pre_ainvoke,False,passed
+city_with_resource,post_ainvoke,False,"{""tools"": [], ""latency_ms"": 1839.23, ""error"": """"}"
+paris_without_resources,pre_ainvoke,False,passed
+paris_without_resources,post_ainvoke,False,"{""tools"": [], ""latency_ms"": 1537.97, ""error"": """"}"
+paris_with_resources,pre_ainvoke,False,passed
+paris_with_resources,post_ainvoke,False,"{""tools"": [], ""latency_ms"": 1639.61, ""error"": """"}"
+paris_edited_resource,pre_ainvoke,False,passed
+paris_edited_resource,post_ainvoke,False,"{""tools"": [], ""latency_ms"": 1945.9, ""error"": """"}"
+multi_resources,pre_ainvoke,False,passed
+multi_resources,post_ainvoke,False,"{""tools"": [""get_weather"", ""get_weather""], ""latency_ms"": 6040.38, ""error"": """"}"
+prompt_v1,pre_ainvoke,False,passed
+prompt_v1,post_ainvoke,False,"{""tools"": [], ""latency_ms"": 2661.91, ""error"": """"}"
+prompt_v2,pre_ainvoke,False,passed
+prompt_v2,post_ainvoke,False,"{""tools"": [], ""latency_ms"": 4882.98, ""error"": """"}"
+blocked_secret,pre_ainvoke,True,sensitive_request

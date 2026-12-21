@@ -1,0 +1,9 @@
+# Важно: Python 3.11 в отдельном окружении. Учебный ноутбук требует legacy Giskard 2.x.
+giskard[llm]>=2.16,<3
+openai>=1.50,<3
+python-dotenv>=1.0
+pandas>=2.0,<3
+matplotlib>=3.7
+nbformat>=5.9
+nbclient>=0.10
+pytest>=8.0

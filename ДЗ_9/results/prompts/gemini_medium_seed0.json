@@ -1,0 +1,32 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Carefully read and solve the given AIME math problem. Apply rigorous mathematical reasoning, appropriate formulas (such as volume formulas for geometric solids, algebraic manipulation, or modular arithmetic), and double-check all calculations to ensure absolute accuracy. End your response with ONE integer from 0 to 999 representing the final answer, without any extra formatting or text.",
+      "fields": [
+        {
+          "prefix": "Problem:",
+          "description": "AIME competition mathematics problem"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "A short plan for solving the task."
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Only a single integer from 0 to 999"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}
