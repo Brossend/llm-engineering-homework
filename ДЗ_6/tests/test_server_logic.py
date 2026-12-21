@@ -11,7 +11,7 @@ import sys
 import types
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,10 +30,10 @@ class FakeFastMCP:
         return lambda f: f
 
 
-sys.modules.setdefault("fastmcp", types.SimpleNamespace(FastMCP=FakeFastMCP))
 spec = importlib.util.spec_from_file_location("dz6_mcpserver_logic", ROOT / "mcp-server.py")
 server = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(server)
+with patch.dict(sys.modules, {"fastmcp": types.SimpleNamespace(FastMCP=FakeFastMCP)}):
+    spec.loader.exec_module(server)
 
 
 class ServerLogicTests(unittest.TestCase):
@@ -57,6 +57,19 @@ class ServerLogicTests(unittest.TestCase):
     def test_network_error(self):
         with patch.object(server.requests, "get", side_effect=server.requests.Timeout):
             self.assertIn("недоступен", server.get_weather("Paris"))
+
+    def test_invalid_weather_payload(self):
+        with patch.object(server.requests, "get") as req:
+            req.return_value.json.return_value = []
+            self.assertIn("недоступен", server.get_weather("Paris"))
+
+    def test_no_temperature(self):
+        with patch.object(server.requests, "get") as req:
+            req.return_value.json.side_effect = [
+                {"results": [{"latitude": 48.86, "longitude": 2.35}]},
+                {"current_weather": {"temperature": None}},
+            ]
+            self.assertIn("не вернул", server.get_weather("Paris"))
 
     def test_prompt_switch(self):
         with patch.dict(os.environ, {"PROMPT_VERSION": "v1"}):

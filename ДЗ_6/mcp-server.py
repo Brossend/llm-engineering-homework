@@ -1,4 +1,4 @@
-"""Учебный MCP-сервер. Исходные инструменты сохранены, добавлена обработка ошибок."""
+"""MCP-сервер для экспериментов с погодой, арифметикой и Markdown-ресурсами."""
 from __future__ import annotations
 
 import math
@@ -16,7 +16,7 @@ def _load_data(filename: str) -> str:
     """Читает ресурс из выбранного каталога, не зависит от cwd."""
     try:
         return (DATA_DIR / filename).read_text(encoding="utf-8")
-    except OSError:
+    except (OSError, UnicodeError):
         return f"Ресурс {filename} временно недоступен."
 
 
@@ -64,7 +64,9 @@ def temperature_convert(celsius: float) -> str:
     """Переводит температуру из градусов Цельсия в Фаренгейты."""
     if not math.isfinite(celsius):
         return "Ошибка: температура должна быть конечным числом."
-    fahrenheit = celsius * 9 / 5 + 32
+    fahrenheit = celsius * 1.8 + 32
+    if not math.isfinite(fahrenheit):
+        return "Ошибка: результат вне диапазона."
     return f"{celsius:g} °C = {fahrenheit:g} °F"
 
 
@@ -99,12 +101,13 @@ def get_weather(city: str) -> str:
         )
         weather_resp.raise_for_status()
         current = weather_resp.json().get("current_weather")
-        if not isinstance(current, dict) or "temperature" not in current:
+        if not isinstance(current, dict) or not isinstance(current.get("temperature"), (int, float)):
             return "Погодный сервис не вернул текущие данные."
-        wind = current.get("windspeed", "нет данных")
+        wind = current.get("windspeed")
+        wind_text = f"{wind} км/ч" if wind is not None else "нет данных"
         resolved_city = location.get("name", city)
-        return f"Погода в {resolved_city}: {current['temperature']} °C, ветер {wind} км/ч"
-    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        return f"Погода в {resolved_city}: {current['temperature']} °C, ветер {wind_text}"
+    except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError) as exc:
         # Не печатаем URL с потенциально чувствительными параметрами, только класс ошибки.
         return f"Погодный сервис недоступен ({type(exc).__name__})."
 
@@ -112,7 +115,7 @@ def get_weather(city: str) -> str:
 if __name__ == "__main__":
     transport = os.environ.get("MCP_TRANSPORT", "stdio").strip().lower()
     if transport in {"http", "streamable-http"}:
-        server.run(transport="http", host="127.0.0.1", port=int(os.environ.get("MCP_PORT", "8765")))
+        server.run(transport="http", stateless_http=True, host="127.0.0.1", port=int(os.environ.get("MCP_PORT", "8765")))
     elif transport == "stdio":
         server.run(transport="stdio")
     else:

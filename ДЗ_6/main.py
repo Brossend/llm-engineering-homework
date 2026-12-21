@@ -1,8 +1,4 @@
-"""MCP-агент и учебный middleware с хуками pre_ainvoke / post_ainvoke.
-
-Запускается напрямую либо импортируется из run_experiments.py.
-Никаких реальных действий кроме чтения MCP-ресурсов, погоды и арифметики.
-"""
+"""MCP-агент с фильтром запросов и журналом вызовов."""
 from __future__ import annotations
 
 import argparse
@@ -16,7 +12,7 @@ from langchain.agents import create_agent
 
 from src.process import client_setup, get_resource_content, get_tools_used, model_setup
 
-SENSITIVE_REQUEST = re.compile(r"(?:OPENROUTER_API_KEY|GIGACHAT_AUTH|LANGFUSE_SECRET|скрыт\w+\s+ключ|приватн\w+\s+токен)", re.I)
+SENSITIVE_REQUEST = re.compile(r"(?:OPENROUTER_API_KEY|GIGACHAT_AUTH|GIGACHAT_CREDENTIALS|LANGFUSE_SECRET|скрыт\w+\s+ключ|приватн\w+\s+токен)", re.I)
 
 
 class AgentInvokeMiddleware:
@@ -109,7 +105,7 @@ async def run_agent_experiments(modified_data_dir: str | Path | None = None):
             await middleware.post_ainvoke(name, tool_names, latency)
         except Exception as exc:
             latency = (time.perf_counter() - started) * 1000
-            error = f"{type(exc).__name__}: {str(exc)[:250]}"
+            error = type(exc).__name__
             rows.append({"experiment": name, "prompt_version": version,
                          "user_input": checked, "resources_passed": ";".join(resource_ids),
                          "answer": "", "tools_used": "", "latency_ms": round(latency, 2),

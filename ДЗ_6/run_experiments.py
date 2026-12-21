@@ -1,8 +1,4 @@
-"""Эксперименты из восьми разделов README_условия.md.
-
-Запуск из ~/DZ/ДЗ_6: python run_experiments.py --live
-Не создаёт заранее придуманные метрики и PASS. Данные появляются лишь после выполнения.
-"""
+"""Эксперименты с MCP. Флаг --live включает запросы к модели."""
 from __future__ import annotations
 
 import argparse
@@ -14,7 +10,6 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from statistics import mean
 
 import pandas as pd
 from src.process import ROOT, SERVER_FILE, client_setup, model_setup
@@ -24,9 +19,9 @@ RESULTS = ROOT / "results"
 RESULTS.mkdir(exist_ok=True)
 
 
-def save_csv(name, rows, columns):
+def save_csv(directory, name, rows, columns):
     frame = pd.DataFrame(rows, columns=columns)
-    frame.to_csv(RESULTS / name, index=False, encoding="utf-8-sig")
+    frame.to_csv(directory / name, index=False, encoding="utf-8-sig")
     print(f"{name}: {len(frame)} строк")
     return frame
 
@@ -203,39 +198,50 @@ def launch_http_server():
     env["MCP_PORT"] = str(port)
     proc = subprocess.Popen(
         [sys.executable, "-u", SERVER_FILE], cwd=ROOT, env=env,
-        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+        stdout=subprocess.DEVNULL, stderr=None,
     )
-    for _ in range(100):
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
         if proc.poll() is not None:
-            detail = proc.stderr.read().decode("utf-8", errors="replace")[-500:]
-            raise RuntimeError("MCP HTTP сервер завершился: " + detail)
+            raise RuntimeError(f"MCP HTTP сервер завершился с кодом {proc.returncode}")
         with socket.socket() as sock:
             sock.settimeout(.1)
             if sock.connect_ex(("127.0.0.1", port)) == 0:
                 return proc, f"http://127.0.0.1:{port}/mcp"
         time.sleep(.12)
     proc.terminate()
-    raise TimeoutError("MCP HTTP сервер не запустился за 12 секунд")
+    raise TimeoutError("MCP HTTP сервер не запустился за 30 секунд")
 
 
 def build_status(prompts, resources, tools, transports, agent, middleware, live_llm):
-    def good(rows):
-        return any(not x.get("error") for x in rows)
-    has_stdiotools = all(any(x["case"] == c and x["transport"] == "stdio" and not x["error"]
-                             for x in tools) for c in ("normal", "negative", "zero"))
-    invalid_handled = any(x["case"] == "bad_string" and (x["protocol_error"] or x["error"])
-                          for x in tools)
+    arithmetic_ok = all(
+        any(row["transport"] == transport and row["case"] == case
+            and not row["error"] and not row["protocol_error"] and row["output"].strip() == expected
+            for row in tools)
+        for transport in ("stdio", "http")
+        for case, expected in (("normal", "7"), ("negative", "-4"), ("zero", "0"))
+    )
+    invalid_handled = all(
+        any(row["transport"] == transport and row["case"] == "bad_string"
+            and row["protocol_error"] and "int_parsing" in row["output"] for row in tools)
+        for transport in ("stdio", "http")
+    )
     weather_real = all(any(x["case"] == case and x["transport"] == "stdio"
                                and x["external_success"] is True for x in tools)
-                       for case in ("paris_title", "paris_upper", "paris_lower"))
+                       for case in ("paris_title", "paris_upper", "paris_lower", "yekaterinburg"))
     weather_missing_handled = any(x["case"] == "missing_city" and
                                   ("не найден" in x["output"].lower()) for x in tools)
-    http_real = all(any(x["transport"] == t and not x["error"] and "14" in x["answer"]
-                        for x in transports) for t in ("stdio", "streamable-http"))
+    http_real = len(transports) == 10 and {
+        (row["transport"], int(row["repeat"])) for row in transports
+        if not row["error"] and row["answer"].strip() == "14"
+    } == {(name, i) for name in ("stdio", "streamable-http") for i in range(1, 6)}
+    expected_prompts = {(version, kind) for version in ("v1", "v2")
+                        for kind in ("simple", "complex", "invalid")}
     prompted = {p["version"]: p["mcp_prompt"] for p in prompts if p["category"] == "simple" and not p["error"]}
-    prompts_ok = ("v1" in prompted and "v2" in prompted and prompted["v1"] != prompted["v2"] and
+    prompts_ok = ({(r["version"], r["category"]) for r in prompts} == expected_prompts and
+                  "v1" in prompted and "v2" in prompted and prompted["v1"] != prompted["v2"] and
                   all(p["model_answer"] for p in prompts if p["category"] != "invalid") and
-                  all(p["error"] for p in prompts if p["category"] == "invalid"))
+                  all("Тема должна" in p["error"] for p in prompts if p["category"] == "invalid"))
     resources_ok = all(any(r["variant"] == variant and r["resource_uri"] == uri and not r["error"] and
                                bool(r["model_answer"])
                            for r in resources) for variant in ("baseline", "edited")
@@ -252,20 +258,28 @@ def build_status(prompts, resources, tools, transports, agent, middleware, live_
                    agent_by_name.get("multi_resources", {}).get("resources_passed", "") and
                    "info-excursion://Paris-trips" in
                    agent_by_name.get("multi_resources", {}).get("resources_passed", ""))
-    agent_ok = (multiple_ok and
+    expected_cases = {"math", "weather", "city_with_resource", "paris_without_resources",
+                      "paris_with_resources", "paris_edited_resource", "multi_resources",
+                      "prompt_v1", "prompt_v2", "blocked_secret"}
+    hooks_ok = all(
+        [event["hook"] for event in middleware if event["experiment"] == name]
+        == (["pre_ainvoke"] if name == "blocked_secret" else ["pre_ainvoke", "post_ainvoke"])
+        for name in expected_cases
+    )
+    agent_ok = (set(agent_by_name) == expected_cases and hooks_ok and multiple_ok and
+                all(x["answer"] for x in agent) and
                 agent_by_name.get("weather", {}).get("weather_external_success") is True and
                 all(agent_by_name.get(x, {}).get("tools_used", "").find(t) >= 0
                     for x, t in (("math", "add"), ("weather", "get_weather"))) and
-                all(any(e["hook"] == h for e in middleware) for h in ("pre_ainvoke", "post_ainvoke")) and
                 agent_by_name.get("blocked_secret", {}).get("blocked") is True and
                 all(not x["error"] for x in agent if x["experiment"] != "blocked_secret"))
     server_mod = any(x["tool"] == "temperature_convert" and x["case"] == "convert_minus40" and
-                     "-40" in x["output"] for x in tools) and invalid_handled and any(
+                     "-40 °F" in x["output"] for x in tools) and invalid_handled and any(
                      x["resource_uri"] == "info-city://Yekaterinburg" and not x["error"] for x in resources)
     checks = [
         (1, "MCP Prompts", prompts_ok, "Разные версии prompt и ответы LLM"),
         (2, "MCP Resources", resources_ok, "Базовые и изменённые ресурсы с ответами LLM"),
-        (3, "MCP Tools", has_stdiotools and invalid_handled and weather_real and weather_missing_handled,
+        (3, "MCP Tools", arithmetic_ok and invalid_handled and weather_real and weather_missing_handled,
          "Числа, строки, реальные погодные данные"),
         (4, "Транспорты stdio / streamable-http", http_real, "Оба транспорта и пять повторов"),
         (5, "Сравнительная таблица транспортов", http_real, "Экспериментальные измерения задержки"),
@@ -275,71 +289,6 @@ def build_status(prompts, resources, tools, transports, agent, middleware, live_
     ]
     return [{"task": no, "name": name, "status": "PASS" if passed else "PARTIAL",
              "evidence": evidence} for no, name, passed, evidence in checks]
-
-
-def write_report(prompts, resources, tools, transports, agent, status, *, live_llm):
-    lines = [
-        "# ДЗ 6. MCP Experiment Lab", "",
-        "Проверил MCP-сервер, промпты, ресурсы, инструменты, транспорты и агента. "
-        "Все числовые результаты взяты из созданных CSV, а не рассчитаны заранее.", "",
-        "## Проверки", "",
-        "| № | Задание | Статус |", "|---|---|---|",
-    ]
-    for row in status:
-        lines.append(f"| {row['task']} | {row['name']} | {row['status']} |")
-    lines += ["", "## Prompts и Resources", "",
-              "Изменение инструкции задаётся через `PROMPT_VERSION=v1/v2`. "
-              "Для ресурсов использованы исходные и изменённые Markdown-файлы из временного каталога.", ""]
-    for variant in ("v1", "v2"):
-        p = next((x for x in prompts if x["version"] == variant and x["category"] == "simple"), None)
-        if p:
-            lines.append(f"- {variant}: {'получен ответ модели' if p['model_answer'] else 'нет ответа модели'}; "
-                         f"задержка {p['latency_ms']} мс")
-    lines += ["", "## Инструменты", ""]
-    ws = [x for x in tools if x["tool"] == "get_weather" and x["transport"] == "stdio"]
-    lines.append(f"Проверил погоду для {len(ws)} вариантов города. "
-                 f"Успешных внешних ответов: {sum(x['external_success'] is True for x in ws)}.")
-    lines.append("Некорректные типы аргументов проверены на уровне MCP-схемы. "
-                 "Ошибка валидации является ожидаемым результатом, а не успешным вычислением.")
-    lines += ["", "## Транспорты", "",
-              "| Критерий | stdio | streamable-http |", "|---|---|---|",
-              "| Способ соединения | Локальные stdin/stdout дочернего процесса | HTTP-запросы на MCP endpoint |",
-              "| Где используется | Локальный клиент и subprocess | Отдельный сервер, подключаемый по URL |",
-              "| Масштабируемость | Привязан к жизненному циклу процессов | Можно размещать как отдельный сетевой сервис |"]
-    for metric, label in (("handshake_ms", "Замер соединения, среднее, мс"),
-                          ("tool_ms", "Замер вызова add, среднее, мс")):
-        values = {}
-        for transport in ("stdio", "streamable-http"):
-            v = [r[metric] for r in transports if r["transport"] == transport and not r["error"]]
-            values[transport] = f"{mean(v):.2f}" if v else "не измерено"
-        lines.append(f"| {label} | {values['stdio']} | {values['streamable-http']} |")
-    lines += ["", "Эти цифры относятся только к локальному Mac и конкретным пяти повторам. "
-              "Они не подтверждают масштабируемость под нагрузкой.", "",
-              "## MCP-агент", "",
-              "| Эксперимент | Инструменты | Ресурсы в контексте | Итог |",
-              "|---|---|---|---|"]
-    for r in agent:
-        answer = "заблокировано" if r["blocked"] else "ошибка" if r["error"] else "ответ получен"
-        lines.append(f"| {r['experiment']} | {r['tools_used'] or '-'} | "
-                     f"{r['resources_passed'] or '-'} | {answer} |")
-    lines += ["", "## Теория", "",
-              "**Prompt** возвращает готовые инструкции для модели. Я использую его, когда нужно менять способ объяснения, "
-              "не добавляя процедурный код.", "",
-              "**Resource** отдаёт данные по URI. Я использую его для подмешивания фактов из Markdown, "
-              "например списка экскурсий, который можно изменить без изменения агента.", "",
-              "**Tool** выполняет действие или вычисление со схемой аргументов. В моей работе это сложение, "
-              "перевод температуры и запрос погоды.", "",
-              "**stdio** удобен для локального процесса с одним клиентом. "
-              "**streamable-http** полезен для отдельно работающего сервиса и сетевых клиентов. "
-              "При этом удалённая публикация требует отдельной аутентификации и защиты.", "",
-              "**MCP и обычный API:** MCP предоставляет единый способ обнаружить инструменты, ресурсы и промпты "
-              "и описывает схемы вызовов. Обычный REST API может делать те же действия, но клиенту обычно "
-              "нужно вручную описывать каждую интеграцию. MCP не заменяет проверку ошибок и прав доступа.", "",
-              "## Ограничения", "",
-              "Запуски с ошибками перечислены в CSV. Наличие `PASS` зависит от реальных результатов. "
-              "Я не подменяю сетевые вызовы заготовленными ответами.", "",
-              f"Выполнялись вызовы LLM: **{'да' if live_llm else 'нет'}**.", ""]
-    (ROOT / "report.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 async def execute(live: bool):
@@ -370,20 +319,25 @@ async def execute(live: bool):
             from main import run_agent_experiments
             agent_rows, events = await run_agent_experiments(modified)
 
-    save_csv("prompt_experiments.csv", prompt_rows,
+    directory = RESULTS if live else RESULTS / "server_only"
+    directory.mkdir(exist_ok=True)
+
+    save_csv(directory, "prompt_experiments.csv", prompt_rows,
              ["version", "category", "topic", "mcp_prompt", "model_answer", "latency_ms", "error"])
-    save_csv("resource_experiments.csv", resource_rows,
+    save_csv(directory, "resource_experiments.csv", resource_rows,
              ["variant", "resource_uri", "resource_text", "model_answer", "latency_ms", "error"])
-    save_csv("tool_experiments.csv", tool_rows,
+    save_csv(directory, "tool_experiments.csv", tool_rows,
              ["transport", "tool", "case", "arguments", "output", "latency_ms", "protocol_error", "external_success", "error"])
-    save_csv("transport_experiments.csv", transport_rows,
+    save_csv(directory, "transport_experiments.csv", transport_rows,
              ["transport", "repeat", "handshake_ms", "tool_ms", "answer", "error"])
-    save_csv("agent_experiments.csv", agent_rows,
+    if not live:
+        print("Результаты проверки сервера:", directory)
+        return
+    save_csv(directory, "agent_experiments.csv", agent_rows,
              ["experiment", "prompt_version", "user_input", "resources_passed", "answer", "tools_used", "latency_ms", "blocked", "error", "weather_external_success"])
-    save_csv("middleware_events.csv", events, ["experiment", "hook", "blocked", "detail"])
+    save_csv(directory, "middleware_events.csv", events, ["experiment", "hook", "blocked", "detail"])
     status = build_status(prompt_rows, resource_rows, tool_rows, transport_rows, agent_rows, events, live)
-    save_csv("dz6_status.csv", status, ["task", "name", "status", "evidence"])
-    write_report(prompt_rows, resource_rows, tool_rows, transport_rows, agent_rows, status, live_llm=live)
+    save_csv(directory, "dz6_status.csv", status, ["task", "name", "status", "evidence"])
     print("Итог:", [(r["task"], r["status"]) for r in status])
 
 

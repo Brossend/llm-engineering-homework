@@ -1,0 +1,39 @@
+﻿transport,tool,case,arguments,output,latency_ms,protocol_error,external_success,error
+stdio,add,normal,"{'a': 2, 'b': 5}",7,44.63,False,,
+stdio,add,negative,"{'a': -6, 'b': 2}",-4,4.8,False,,
+stdio,add,zero,"{'a': 0, 'b': 0}",0,3.92,False,,
+stdio,add,bad_string,"{'a': 'abc', 'b': '3'}","1 validation error for call[add]
+a
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='abc', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing",2.6,True,,
+stdio,temperature_convert,convert_0,{'celsius': 0},0 °C = 32 °F,5.8,False,,
+stdio,temperature_convert,convert_minus40,{'celsius': -40},-40 °C = -40 °F,4.72,False,,
+stdio,temperature_convert,convert_bad_string,{'celsius': 'abc'},"1 validation error for call[temperature_convert]
+celsius
+  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='abc', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/float_parsing",3.04,True,,
+stdio,get_weather,paris_title,{'city': 'Paris'},"Погода в Paris: 7.6 °C, ветер 16.4 км/ч",1932.66,False,True,
+stdio,get_weather,paris_upper,{'city': 'PARIS'},"Погода в Paris: 7.6 °C, ветер 16.4 км/ч",3401.05,False,True,
+stdio,get_weather,paris_lower,{'city': 'paris'},"Погода в Paris: 7.6 °C, ветер 16.4 км/ч",1852.08,False,True,
+stdio,get_weather,yekaterinburg,{'city': 'Екатеринбург'},"Погода в Екатеринбург: -19.3 °C, ветер 5.9 км/ч",2787.56,False,True,
+stdio,get_weather,missing_city,{'city': 'UnfindableCityZXQ9876'},Город не найден.,1863.66,False,False,
+stdio,get_weather,empty_city,{'city': '   '},Ошибка: укажите корректное название города длиной до 100 символов.,4.88,False,False,
+http,add,normal,"{'a': 2, 'b': 5}",7,68.0,False,,
+http,add,negative,"{'a': -6, 'b': 2}",-4,66.01,False,,
+http,add,zero,"{'a': 0, 'b': 0}",0,9.76,False,,
+http,add,bad_string,"{'a': 'abc', 'b': '3'}","1 validation error for call[add]
+a
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='abc', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing",8.2,True,,
+http,temperature_convert,convert_0,{'celsius': 0},0 °C = 32 °F,11.04,False,,
+http,temperature_convert,convert_minus40,{'celsius': -40},-40 °C = -40 °F,10.09,False,,
+http,temperature_convert,convert_bad_string,{'celsius': 'abc'},"1 validation error for call[temperature_convert]
+celsius
+  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='abc', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/float_parsing",8.06,True,,
+http,get_weather,paris_title,{'city': 'Paris'},"Погода в Paris: 7.6 °C, ветер 16.4 км/ч",1928.58,False,True,
+http,get_weather,paris_upper,{'city': 'PARIS'},Погодный сервис недоступен (ReadTimeout).,12357.65,False,False,
+http,get_weather,paris_lower,{'city': 'paris'},"Погода в Paris: 7.6 °C, ветер 16.4 км/ч",1905.8,False,True,
+http,get_weather,yekaterinburg,{'city': 'Екатеринбург'},"Погода в Екатеринбург: -19.3 °C, ветер 5.9 км/ч",2757.72,False,True,
+http,get_weather,missing_city,{'city': 'UnfindableCityZXQ9876'},Город не найден.,1806.43,False,False,
+http,get_weather,empty_city,{'city': '   '},Ошибка: укажите корректное название города длиной до 100 символов.,8.85,False,False,
