@@ -92,7 +92,9 @@ def evaluate_rows(program, split, records, provider, name, lm):
             except Exception as exc:
                 if attempt < 9:
                     err_str = str(exc).lower()
-                    if 'in-flight' in err_str or '402' in err_str or 'billing' in err_str:
+                    if '402' in err_str or 'billing' in err_str or 'perday' in err_str:
+                        raise RuntimeError(f'{provider}: исчерпана квота на задаче {uid}') from None
+                    if 'in-flight' in err_str:
                         wait_s = 70
                     elif '429' in err_str or 'resource_exhausted' in err_str or 'quota' in err_str or 'rate' in err_str:
                         wait_s = 25 * (attempt + 1)
@@ -184,7 +186,7 @@ def run_optimize(args):
                 return orig_lm_call(self, *c_args, **c_kwargs)
             except Exception as exc:
                 msg = str(exc)
-                if 'free_tier_requests' in msg or 'per day' in msg:
+                if 'perday' in msg.lower() or 'per day' in msg.lower():
                     print(f'\n[QUOTA_429] Дневная квота исчерпана. Чекпоинт сохранён в {log_dir}', flush=True)
                     raise SystemExit(42) from exc
                 raise
@@ -244,6 +246,10 @@ def resume_evaluation(args):
         raise FileNotFoundError('Нет завершённого сохранённого GEPA; оптимизацию нужно запускать заново')
     program=fresh_program()
     program.load(str(state))
+    if args.mode == 'repeat':
+        repeat = f'{name}_repeat'
+        print(evaluate_rows(program, 'test', splits['test'], args.provider, repeat, lm))
+        return
     finalize_evaluation(meta,program,lm,splits,name,args.provider)
 
 
@@ -269,8 +275,8 @@ def plan(args):
 
 
 def main():
-    parser=argparse.ArgumentParser(description='ДЗ 9: GEPA без выдуманных метрик')
-    parser.add_argument('--mode',required=True,choices=['prepare','plan','baseline','optimize','resume','report'])
+    parser=argparse.ArgumentParser(description='ДЗ 9. Оптимизация промптов GEPA')
+    parser.add_argument('--mode',required=True,choices=['prepare','plan','baseline','optimize','resume','repeat','report'])
     parser.add_argument('--provider',choices=['openrouter','gemini','openai_direct'],default='openrouter')
     parser.add_argument('--strategy',choices=['medium','heavy'],default='medium')
     parser.add_argument('--seed',type=int,default=0)

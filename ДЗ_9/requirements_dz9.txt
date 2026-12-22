@@ -1,4 +1,3 @@
-# Tested API target: DSPy GEPA v3.x, Python 3.11. Pin exact version after first working run.
 dspy>=3.3,<4
 datasets>=3,<5
 python-dotenv>=1,<2

@@ -1,2 +1,3 @@
 provider,strategy,repetitions,test_mean,test_stdev,stability_supported
+gemini,heavy,1,0.2,,False
 gemini,medium,1,0.2,,False

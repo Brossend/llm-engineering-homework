@@ -1,0 +1,34 @@
+{
+  "provider": "gemini",
+  "student_model": "gemini/gemini-3.5-flash-lite",
+  "strategy": "heavy",
+  "seed": 0,
+  "training_seconds": 8096.318,
+  "metric_calls": 842,
+  "optimized_prompt": "Solve the AIME math problem accurately. End with ONE integer from 0 to 999, without extra formatting.",
+  "complete": true,
+  "selection": "checkpoint",
+  "candidate_idx": 8,
+  "validation_score_at_selection": 0.2777777777777778,
+  "train_count": 72,
+  "val_count": 18,
+  "test_count": 30,
+  "scores": [
+    {
+      "split": "train",
+      "complete": true,
+      "accuracy": 0.2638888888888889
+    },
+    {
+      "split": "val",
+      "complete": true,
+      "accuracy": 0.05555555555555555
+    },
+    {
+      "split": "test",
+      "complete": true,
+      "accuracy": 0.2
+    }
+  ],
+  "optimization_complete": false
+}

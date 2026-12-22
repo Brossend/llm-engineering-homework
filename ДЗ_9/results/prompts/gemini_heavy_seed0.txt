@@ -1,0 +1,1 @@
+Solve the AIME math problem accurately. End with ONE integer from 0 to 999, without extra formatting.

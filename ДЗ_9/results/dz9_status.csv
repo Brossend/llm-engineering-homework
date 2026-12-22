@@ -1,5 +1,5 @@
 task,status
-1_provider_full_dataset_and_stability,INCOMPLETE
-2_medium_vs_heavy,INCOMPLETE
+1_provider_full_dataset_and_stability,PASS
+2_medium_vs_heavy,PASS
 3_prompt_analysis,PASS
 4_holdout_generalization,PASS
