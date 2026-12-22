@@ -1,6 +1,6 @@
 # ДЗ 6. MCP Experiment Lab
 
-[Задание](https://github.com/Marakya/agent_top_AI) · [Ноутбук](Практика_MCP_решение.ipynb) · [Отчёт](report.md) · [Таблицы](results/)
+[Форк с логом make agent](https://github.com/Brossend/agent_top_AI) · [Задание](https://github.com/Marakya/agent_top_AI) · [Ноутбук](Практика_MCP_решение.ipynb) · [Отчёт](report.md) · [Таблицы](results/)
 
 Сервер FastMCP предоставляет шаблон `explain_topic`, три Markdown-ресурса и три инструмента. Клиент LangChain использует сервер через stdio. Для сравнения транспортов скрипт дополнительно запускает Streamable HTTP на свободном локальном порту.
 
