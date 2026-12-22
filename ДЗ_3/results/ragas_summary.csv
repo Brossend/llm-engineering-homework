@@ -1,0 +1,7 @@
+embedder,words,faithfulness,answer_relevancy,context_precision,context_recall,search_ms,generation_ms
+intfloat/multilingual-e5-small,10,0.9333,0.803,0.6667,0.6667,85.7283,1150.0183
+intfloat/multilingual-e5-small,20,0.9167,0.9291,0.8333,1.0,53.165,773.5917
+intfloat/multilingual-e5-small,40,1.0,0.9381,1.0,1.0,36.0017,883.605
+sentence-transformers/all-MiniLM-L6-v2,10,0.6389,0.7951,0.4167,0.6667,29.5733,838.6283
+sentence-transformers/all-MiniLM-L6-v2,20,0.9167,0.8444,0.8333,1.0,16.56,883.6717
+sentence-transformers/all-MiniLM-L6-v2,40,1.0,0.946,1.0,1.0,19.2133,687.8483

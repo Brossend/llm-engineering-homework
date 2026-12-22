@@ -1,0 +1,16 @@
+ragas==0.3.9
+langchain<1
+langchain-core<1
+langchain-openai<1
+datasets==4.8.5
+huggingface-hub==0.36.2
+transformers==4.57.3
+tokenizers==0.22.2
+torch>=2.6
+gigachat==0.2.4
+pypdf
+pandas
+numpy
+python-dotenv
+httpx
+ipykernel

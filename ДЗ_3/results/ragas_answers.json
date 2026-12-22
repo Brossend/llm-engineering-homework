@@ -1,0 +1,614 @@
+[
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 10,
+    "question": "What does HTTP status 429 mean?",
+    "contexts": [
+      "Server Error indicates a server-side failure. A 429 Too Many",
+      "Http Status HTTP status codes. A 400 Bad Request means"
+    ],
+    "sources": [
+      "http_status",
+      "http_status"
+    ],
+    "answer": "HTTP status code 429 means \"Too Many Requests,\" indicating that the user has sent too many requests within a given amount of time.",
+    "ground_truth": "HTTP 429 means too many requests due to rate limiting.",
+    "search_ms": 66.98,
+    "generation_ms": 3473.58
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 10,
+    "question": "How does a B-tree index affect writes and storage?",
+    "contexts": [
+      "Db Index PostgreSQL indexes. A B-tree index speeds up equality",
+      "and range filtering on indexed columns. Indexes increase disk space"
+    ],
+    "sources": [
+      "db_index",
+      "db_index"
+    ],
+    "answer": "A B-tree index increases disk space usage because it requires additional storage for the index structure. This can impact write operations as updates or inserts may take longer due to the need to maintain both the table data and the index. Insufficient information provided to detail further specifics of performance impacts.",
+    "ground_truth": "Indexes slow down inserts and updates and increase disk space.",
+    "search_ms": 36.49,
+    "generation_ms": 1271.09
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 10,
+    "question": "How can an ORM reduce N+1 round trips?",
+    "contexts": [
+      "Orm Nplus1 ORM performance. An N+1 problem happens when one",
+      "Use eager loading, join queries or batched fetching to reduce"
+    ],
+    "sources": [
+      "orm_nplus1",
+      "orm_nplus1"
+    ],
+    "answer": "An ORM can reduce N+1 round trips by utilizing techniques such as eager loading, join queries, or batched fetching.",
+    "ground_truth": "Use eager loading, join queries or batched fetching.",
+    "search_ms": 49.27,
+    "generation_ms": 545.56
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 10,
+    "question": "What should be done with repeatedly failing background jobs?",
+    "contexts": [
+      "backoff and dead-letter queues for repeated failures.",
+      "Async Queue Background jobs. Queues help move slow tasks outside"
+    ],
+    "sources": [
+      "async_queue",
+      "async_queue"
+    ],
+    "answer": "Backoff and dead-letter queues can be used to handle repeatedly failing background jobs.",
+    "ground_truth": "Use retries with backoff and dead-letter queues.",
+    "search_ms": 34.59,
+    "generation_ms": 595.41
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 10,
+    "question": "How can stale values in Redis expire?",
+    "contexts": [
+      "time. Redis is usually kept in memory. Persistent storage requirements",
+      "Redis Cache Redis cache. Use TTL to expire stale cached"
+    ],
+    "sources": [
+      "redis_cache",
+      "redis_cache"
+    ],
+    "answer": "Stale values in Redis can expire by using Time-to-Live (TTL).",
+    "ground_truth": "Use a time to live (TTL) to expire stale cached values.",
+    "search_ms": 248.8,
+    "generation_ms": 534.17
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 10,
+    "question": "Which settings are needed for cookie-based sessions?",
+    "contexts": [
+      "signatures. Cookie-based sessions need secure, HttpOnly and SameSite settings.",
+      "is not automatically encrypted. Use short expiration times and validate"
+    ],
+    "sources": [
+      "auth_security",
+      "auth_security"
+    ],
+    "answer": "For cookie-based sessions, the following settings are needed:\n- Secure\n- HttpOnly\n- SameSite",
+    "ground_truth": "Use Secure, HttpOnly and SameSite settings.",
+    "search_ms": 78.24,
+    "generation_ms": 480.3
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 20,
+    "question": "What does HTTP status 429 mean?",
+    "contexts": [
+      "Server Error indicates a server-side failure. A 429 Too Many Requests means rate limiting. Use request IDs and server logs",
+      "Http Status HTTP status codes. A 400 Bad Request means the client sent malformed or invalid data. A 500 Internal"
+    ],
+    "sources": [
+      "http_status",
+      "http_status"
+    ],
+    "answer": "HTTP status code 429 means \"Too Many Requests,\" which indicates that the user has sent too many requests within a given amount of time, often due to rate limiting.",
+    "ground_truth": "HTTP 429 means too many requests due to rate limiting.",
+    "search_ms": 97.07,
+    "generation_ms": 903.1
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 20,
+    "question": "How does a B-tree index affect writes and storage?",
+    "contexts": [
+      "Db Index PostgreSQL indexes. A B-tree index speeds up equality and range filtering on indexed columns. Indexes increase disk space",
+      "time. Redis is usually kept in memory. Persistent storage requirements should be considered separately."
+    ],
+    "sources": [
+      "db_index",
+      "redis_cache"
+    ],
+    "answer": "A B-tree index increases disk space usage and affects write operations because it requires additional storage for maintaining the index structure, which must be updated upon data modifications.",
+    "ground_truth": "Indexes slow down inserts and updates and increase disk space.",
+    "search_ms": 44.48,
+    "generation_ms": 958.87
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 20,
+    "question": "How can an ORM reduce N+1 round trips?",
+    "contexts": [
+      "Use eager loading, join queries or batched fetching to reduce round trips.",
+      "Orm Nplus1 ORM performance. An N+1 problem happens when one query loads N records and another query runs per record."
+    ],
+    "sources": [
+      "orm_nplus1",
+      "orm_nplus1"
+    ],
+    "answer": "An ORM can reduce N+1 round trips by utilizing techniques such as eager loading, join queries, or batched fetching. These methods help minimize the number of database calls required to retrieve related data, thus improving overall performance.",
+    "ground_truth": "Use eager loading, join queries or batched fetching.",
+    "search_ms": 58.91,
+    "generation_ms": 1030.88
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 20,
+    "question": "What should be done with repeatedly failing background jobs?",
+    "contexts": [
+      "backoff and dead-letter queues for repeated failures.",
+      "Async Queue Background jobs. Queues help move slow tasks outside an HTTP request. Workers should be idempotent. Use retries with"
+    ],
+    "sources": [
+      "async_queue",
+      "async_queue"
+    ],
+    "answer": "Use backoff and dead-letter queues for handling repeatedly failing background jobs.",
+    "ground_truth": "Use retries with backoff and dead-letter queues.",
+    "search_ms": 34.87,
+    "generation_ms": 462.33
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 20,
+    "question": "How can stale values in Redis expire?",
+    "contexts": [
+      "Redis Cache Redis cache. Use TTL to expire stale cached values. Cache invalidation can happen after a write or by",
+      "time. Redis is usually kept in memory. Persistent storage requirements should be considered separately."
+    ],
+    "sources": [
+      "redis_cache",
+      "redis_cache"
+    ],
+    "answer": "Stale values in Redis can expire through the use of Time To Live (TTL), which sets an expiration time for cached values.",
+    "ground_truth": "Use a time to live (TTL) to expire stale cached values.",
+    "search_ms": 54.32,
+    "generation_ms": 631.52
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 20,
+    "question": "Which settings are needed for cookie-based sessions?",
+    "contexts": [
+      "signatures. Cookie-based sessions need secure, HttpOnly and SameSite settings.",
+      "time. Redis is usually kept in memory. Persistent storage requirements should be considered separately."
+    ],
+    "sources": [
+      "auth_security",
+      "redis_cache"
+    ],
+    "answer": "For cookie-based sessions, the following settings are needed:\n- Secure\n- HttpOnly\n- SameSite",
+    "ground_truth": "Use Secure, HttpOnly and SameSite settings.",
+    "search_ms": 29.34,
+    "generation_ms": 654.85
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 40,
+    "question": "What does HTTP status 429 mean?",
+    "contexts": [
+      "Http Status HTTP status codes. A 400 Bad Request means the client sent malformed or invalid data. A 500 Internal Server Error indicates a server-side failure. A 429 Too Many Requests means rate limiting. Use request IDs and server logs",
+      "Async Queue Background jobs. Queues help move slow tasks outside an HTTP request. Workers should be idempotent. Use retries with backoff and dead-letter queues for repeated failures."
+    ],
+    "sources": [
+      "http_status",
+      "async_queue"
+    ],
+    "answer": "HTTP status 429 means \"Too Many Requests,\" which indicates that the user has sent too many requests within a given amount of time, often due to rate limiting.",
+    "ground_truth": "HTTP 429 means too many requests due to rate limiting.",
+    "search_ms": 38.2,
+    "generation_ms": 1094.52
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 40,
+    "question": "How does a B-tree index affect writes and storage?",
+    "contexts": [
+      "Db Index PostgreSQL indexes. A B-tree index speeds up equality and range filtering on indexed columns. Indexes increase disk space and slow down inserts and updates. Use EXPLAIN ANALYZE to check the query plan.",
+      "Redis Cache Redis cache. Use TTL to expire stale cached values. Cache invalidation can happen after a write or by time. Redis is usually kept in memory. Persistent storage requirements should be considered separately."
+    ],
+    "sources": [
+      "db_index",
+      "redis_cache"
+    ],
+    "answer": "A B-tree index increases disk space usage and slows down insert and update operations.",
+    "ground_truth": "Indexes slow down inserts and updates and increase disk space.",
+    "search_ms": 40.56,
+    "generation_ms": 1244.13
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 40,
+    "question": "How can an ORM reduce N+1 round trips?",
+    "contexts": [
+      "Orm Nplus1 ORM performance. An N+1 problem happens when one query loads N records and another query runs per record. Use eager loading, join queries or batched fetching to reduce round trips.",
+      "Async Queue Background jobs. Queues help move slow tasks outside an HTTP request. Workers should be idempotent. Use retries with backoff and dead-letter queues for repeated failures."
+    ],
+    "sources": [
+      "orm_nplus1",
+      "async_queue"
+    ],
+    "answer": "An ORM can reduce N+1 round trips through techniques such as eager loading, join queries, or batched fetching.",
+    "ground_truth": "Use eager loading, join queries or batched fetching.",
+    "search_ms": 46.31,
+    "generation_ms": 683.59
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 40,
+    "question": "What should be done with repeatedly failing background jobs?",
+    "contexts": [
+      "Async Queue Background jobs. Queues help move slow tasks outside an HTTP request. Workers should be idempotent. Use retries with backoff and dead-letter queues for repeated failures.",
+      "Orm Nplus1 ORM performance. An N+1 problem happens when one query loads N records and another query runs per record. Use eager loading, join queries or batched fetching to reduce round trips."
+    ],
+    "sources": [
+      "async_queue",
+      "orm_nplus1"
+    ],
+    "answer": "Use retries with backoff and dead-letter queues for repeatedly failing background jobs.",
+    "ground_truth": "Use retries with backoff and dead-letter queues.",
+    "search_ms": 31.03,
+    "generation_ms": 595.93
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 40,
+    "question": "How can stale values in Redis expire?",
+    "contexts": [
+      "Redis Cache Redis cache. Use TTL to expire stale cached values. Cache invalidation can happen after a write or by time. Redis is usually kept in memory. Persistent storage requirements should be considered separately.",
+      "Async Queue Background jobs. Queues help move slow tasks outside an HTTP request. Workers should be idempotent. Use retries with backoff and dead-letter queues for repeated failures."
+    ],
+    "sources": [
+      "redis_cache",
+      "async_queue"
+    ],
+    "answer": "Stale values in Redis can expire using Time To Live (TTL).",
+    "ground_truth": "Use a time to live (TTL) to expire stale cached values.",
+    "search_ms": 31.34,
+    "generation_ms": 478.74
+  },
+  {
+    "embedder": "intfloat/multilingual-e5-small",
+    "words": 40,
+    "question": "Which settings are needed for cookie-based sessions?",
+    "contexts": [
+      "Auth Security Authentication. A JWT contains signed claims, but it is not automatically encrypted. Use short expiration times and validate signatures. Cookie-based sessions need secure, HttpOnly and SameSite settings.",
+      "Async Queue Background jobs. Queues help move slow tasks outside an HTTP request. Workers should be idempotent. Use retries with backoff and dead-letter queues for repeated failures."
+    ],
+    "sources": [
+      "auth_security",
+      "async_queue"
+    ],
+    "answer": "For cookie-based sessions, the following settings are needed:\n1. Secure\n2. HttpOnly\n3. SameSite",
+    "ground_truth": "Use Secure, HttpOnly and SameSite settings.",
+    "search_ms": 28.57,
+    "generation_ms": 1204.72
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 10,
+    "question": "What does HTTP status 429 mean?",
+    "contexts": [
+      "Http Status HTTP status codes. A 400 Bad Request means",
+      "Server Error indicates a server-side failure. A 429 Too Many"
+    ],
+    "sources": [
+      "http_status",
+      "http_status"
+    ],
+    "answer": "HTTP status code 429 means \"Too Many Requests,\" indicating that the user has sent too many requests within a given amount of time.",
+    "ground_truth": "HTTP 429 means too many requests due to rate limiting.",
+    "search_ms": 51.63,
+    "generation_ms": 1089.81
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 10,
+    "question": "How does a B-tree index affect writes and storage?",
+    "contexts": [
+      "Db Index PostgreSQL indexes. A B-tree index speeds up equality",
+      "and range filtering on indexed columns. Indexes increase disk space"
+    ],
+    "sources": [
+      "db_index",
+      "db_index"
+    ],
+    "answer": "A B-tree index increases disk space as it requires additional storage for the index structure. It also affects write operations because updates, inserts, and deletes must modify both the table data and the index, which can slow down these operations compared to unindexed tables.",
+    "ground_truth": "Indexes slow down inserts and updates and increase disk space.",
+    "search_ms": 19.75,
+    "generation_ms": 1016.0
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 10,
+    "question": "How can an ORM reduce N+1 round trips?",
+    "contexts": [
+      "Orm Nplus1 ORM performance. An N+1 problem happens when one",
+      "round trips."
+    ],
+    "sources": [
+      "orm_nplus1",
+      "orm_nplus1"
+    ],
+    "answer": "Insufficient information.",
+    "ground_truth": "Use eager loading, join queries or batched fetching.",
+    "search_ms": 22.19,
+    "generation_ms": 258.91
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 10,
+    "question": "What should be done with repeatedly failing background jobs?",
+    "contexts": [
+      "Async Queue Background jobs. Queues help move slow tasks outside",
+      "backoff and dead-letter queues for repeated failures."
+    ],
+    "sources": [
+      "async_queue",
+      "async_queue"
+    ],
+    "answer": "Repeatedly failing background jobs should be handled using backoff and dead-letter queues.",
+    "ground_truth": "Use retries with backoff and dead-letter queues.",
+    "search_ms": 25.95,
+    "generation_ms": 401.29
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 10,
+    "question": "How can stale values in Redis expire?",
+    "contexts": [
+      "time. Redis is usually kept in memory. Persistent storage requirements",
+      "Redis Cache Redis cache. Use TTL to expire stale cached"
+    ],
+    "sources": [
+      "redis_cache",
+      "redis_cache"
+    ],
+    "answer": "Stale values in Redis can expire by using Time To Live (TTL).",
+    "ground_truth": "Use a time to live (TTL) to expire stale cached values.",
+    "search_ms": 25.98,
+    "generation_ms": 1764.2
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 10,
+    "question": "Which settings are needed for cookie-based sessions?",
+    "contexts": [
+      "signatures. Cookie-based sessions need secure, HttpOnly and SameSite settings.",
+      "Requests means rate limiting. Use request IDs and server logs"
+    ],
+    "sources": [
+      "auth_security",
+      "http_status"
+    ],
+    "answer": "For cookie-based sessions, the following settings are needed:\n- Secure\n- HttpOnly\n- SameSite",
+    "ground_truth": "Use Secure, HttpOnly and SameSite settings.",
+    "search_ms": 31.94,
+    "generation_ms": 501.56
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 20,
+    "question": "What does HTTP status 429 mean?",
+    "contexts": [
+      "Http Status HTTP status codes. A 400 Bad Request means the client sent malformed or invalid data. A 500 Internal",
+      "Server Error indicates a server-side failure. A 429 Too Many Requests means rate limiting. Use request IDs and server logs"
+    ],
+    "sources": [
+      "http_status",
+      "http_status"
+    ],
+    "answer": "HTTP status 429 means \"Too Many Requests,\" which indicates that the client has sent too many requests within a given amount of time, often due to rate limiting.",
+    "ground_truth": "HTTP 429 means too many requests due to rate limiting.",
+    "search_ms": 14.19,
+    "generation_ms": 834.1
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 20,
+    "question": "How does a B-tree index affect writes and storage?",
+    "contexts": [
+      "Db Index PostgreSQL indexes. A B-tree index speeds up equality and range filtering on indexed columns. Indexes increase disk space",
+      "time. Redis is usually kept in memory. Persistent storage requirements should be considered separately."
+    ],
+    "sources": [
+      "db_index",
+      "redis_cache"
+    ],
+    "answer": "A B-tree index increases disk space usage and affects write performance because it requires additional storage for the index structure and updates to the index when data is modified.",
+    "ground_truth": "Indexes slow down inserts and updates and increase disk space.",
+    "search_ms": 22.67,
+    "generation_ms": 960.88
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 20,
+    "question": "How can an ORM reduce N+1 round trips?",
+    "contexts": [
+      "Orm Nplus1 ORM performance. An N+1 problem happens when one query loads N records and another query runs per record.",
+      "Use eager loading, join queries or batched fetching to reduce round trips."
+    ],
+    "sources": [
+      "orm_nplus1",
+      "orm_nplus1"
+    ],
+    "answer": "An ORM can reduce N+1 round trips by utilizing techniques such as eager loading, join queries, or batched fetching to minimize the number of database calls.",
+    "ground_truth": "Use eager loading, join queries or batched fetching.",
+    "search_ms": 16.06,
+    "generation_ms": 1590.38
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 20,
+    "question": "What should be done with repeatedly failing background jobs?",
+    "contexts": [
+      "backoff and dead-letter queues for repeated failures.",
+      "Async Queue Background jobs. Queues help move slow tasks outside an HTTP request. Workers should be idempotent. Use retries with"
+    ],
+    "sources": [
+      "async_queue",
+      "async_queue"
+    ],
+    "answer": "Use backoff and dead-letter queues for repeated failures.",
+    "ground_truth": "Use retries with backoff and dead-letter queues.",
+    "search_ms": 14.98,
+    "generation_ms": 684.01
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 20,
+    "question": "How can stale values in Redis expire?",
+    "contexts": [
+      "Redis Cache Redis cache. Use TTL to expire stale cached values. Cache invalidation can happen after a write or by",
+      "time. Redis is usually kept in memory. Persistent storage requirements should be considered separately."
+    ],
+    "sources": [
+      "redis_cache",
+      "redis_cache"
+    ],
+    "answer": "Stale values in Redis can expire through the use of Time To Live (TTL), which sets an expiration time for cached values.",
+    "ground_truth": "Use a time to live (TTL) to expire stale cached values.",
+    "search_ms": 14.89,
+    "generation_ms": 581.17
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 20,
+    "question": "Which settings are needed for cookie-based sessions?",
+    "contexts": [
+      "signatures. Cookie-based sessions need secure, HttpOnly and SameSite settings.",
+      "Auth Security Authentication. A JWT contains signed claims, but it is not automatically encrypted. Use short expiration times and validate"
+    ],
+    "sources": [
+      "auth_security",
+      "auth_security"
+    ],
+    "answer": "For cookie-based sessions, the following settings are needed:\n- Secure\n- HttpOnly\n- SameSite",
+    "ground_truth": "Use Secure, HttpOnly and SameSite settings.",
+    "search_ms": 16.57,
+    "generation_ms": 651.49
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 40,
+    "question": "What does HTTP status 429 mean?",
+    "contexts": [
+      "Http Status HTTP status codes. A 400 Bad Request means the client sent malformed or invalid data. A 500 Internal Server Error indicates a server-side failure. A 429 Too Many Requests means rate limiting. Use request IDs and server logs",
+      "to investigate 500 errors."
+    ],
+    "sources": [
+      "http_status",
+      "http_status"
+    ],
+    "answer": "HTTP status 429 means \"Too Many Requests,\" which indicates that the client has sent too many requests within a given amount of time, often due to rate limiting.",
+    "ground_truth": "HTTP 429 means too many requests due to rate limiting.",
+    "search_ms": 13.61,
+    "generation_ms": 727.6
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 40,
+    "question": "How does a B-tree index affect writes and storage?",
+    "contexts": [
+      "Db Index PostgreSQL indexes. A B-tree index speeds up equality and range filtering on indexed columns. Indexes increase disk space and slow down inserts and updates. Use EXPLAIN ANALYZE to check the query plan.",
+      "Redis Cache Redis cache. Use TTL to expire stale cached values. Cache invalidation can happen after a write or by time. Redis is usually kept in memory. Persistent storage requirements should be considered separately."
+    ],
+    "sources": [
+      "db_index",
+      "redis_cache"
+    ],
+    "answer": "A B-tree index increases disk space usage and slows down insertions and updates.",
+    "ground_truth": "Indexes slow down inserts and updates and increase disk space.",
+    "search_ms": 25.81,
+    "generation_ms": 560.48
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 40,
+    "question": "How can an ORM reduce N+1 round trips?",
+    "contexts": [
+      "Orm Nplus1 ORM performance. An N+1 problem happens when one query loads N records and another query runs per record. Use eager loading, join queries or batched fetching to reduce round trips.",
+      "Async Queue Background jobs. Queues help move slow tasks outside an HTTP request. Workers should be idempotent. Use retries with backoff and dead-letter queues for repeated failures."
+    ],
+    "sources": [
+      "orm_nplus1",
+      "async_queue"
+    ],
+    "answer": "An ORM can reduce N+1 round trips through techniques such as eager loading, join queries, or batched fetching.",
+    "ground_truth": "Use eager loading, join queries or batched fetching.",
+    "search_ms": 21.4,
+    "generation_ms": 772.58
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 40,
+    "question": "What should be done with repeatedly failing background jobs?",
+    "contexts": [
+      "Async Queue Background jobs. Queues help move slow tasks outside an HTTP request. Workers should be idempotent. Use retries with backoff and dead-letter queues for repeated failures.",
+      "to investigate 500 errors."
+    ],
+    "sources": [
+      "async_queue",
+      "http_status"
+    ],
+    "answer": "Use retries with backoff and dead-letter queues for repeatedly failing background jobs.",
+    "ground_truth": "Use retries with backoff and dead-letter queues.",
+    "search_ms": 20.99,
+    "generation_ms": 575.04
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 40,
+    "question": "How can stale values in Redis expire?",
+    "contexts": [
+      "Redis Cache Redis cache. Use TTL to expire stale cached values. Cache invalidation can happen after a write or by time. Redis is usually kept in memory. Persistent storage requirements should be considered separately.",
+      "Http Status HTTP status codes. A 400 Bad Request means the client sent malformed or invalid data. A 500 Internal Server Error indicates a server-side failure. A 429 Too Many Requests means rate limiting. Use request IDs and server logs"
+    ],
+    "sources": [
+      "redis_cache",
+      "http_status"
+    ],
+    "answer": "Stale values in Redis can expire through the use of Time To Live (TTL), which sets an expiration time for cached values.",
+    "ground_truth": "Use a time to live (TTL) to expire stale cached values.",
+    "search_ms": 18.33,
+    "generation_ms": 742.56
+  },
+  {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "words": 40,
+    "question": "Which settings are needed for cookie-based sessions?",
+    "contexts": [
+      "Auth Security Authentication. A JWT contains signed claims, but it is not automatically encrypted. Use short expiration times and validate signatures. Cookie-based sessions need secure, HttpOnly and SameSite settings.",
+      "Redis Cache Redis cache. Use TTL to expire stale cached values. Cache invalidation can happen after a write or by time. Redis is usually kept in memory. Persistent storage requirements should be considered separately."
+    ],
+    "sources": [
+      "auth_security",
+      "redis_cache"
+    ],
+    "answer": "For cookie-based sessions, the following settings are needed:\n- Secure\n- HttpOnly\n- SameSite",
+    "ground_truth": "Use Secure, HttpOnly and SameSite settings.",
+    "search_ms": 15.14,
+    "generation_ms": 748.83
+  }
+]
